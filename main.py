@@ -14,6 +14,9 @@ deterministic: the program writes the line to /output/entry.txt
 import os
 from pathlib import Path
 
+# The sealed scorer's gate: 1 to 140 characters of UTF-8 text.
+MAX_CHARS = 140
+
 # The line: the panic of 1% recast as air-traffic control, with the
 # apps every phone owner triages first — maps, photos, group chat.
 LINE = (
@@ -36,7 +39,7 @@ def check_gate(text: str) -> None:
     so check that too before writing anything.
     """
     body = text.rstrip("\n")
-    assert 1 <= len(text) <= 140, f"line is {len(text)} characters"
+    assert 1 <= len(text) <= MAX_CHARS, f"line is {len(text)} characters"
     assert body.strip(), "line is blank"
     assert "\n" not in body, "joke must be exactly one line"
 
